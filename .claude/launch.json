@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "Next.js Dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "port": 3000
+    },
+    {
+      "name": "Visual Companion",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["/Users/lucks/.claude/skills/brainstorming/scripts/server.cjs", "--project-dir", "/Users/lucks/Whoopstraps"],
+      "port": 53799
+    }
+  ]
+}

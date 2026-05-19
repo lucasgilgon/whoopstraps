@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>Whoopstraps — Brand Kit SS26</title>
+<meta name="viewport" content="width=1600" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1a1a1a;
+    --bone:#fafaf7;
+    --card:#f3f1ed;
+    --gold:#c8a455;
+    --gold-deep:#a88a3d;
+    --line:rgba(0,0,0,.08);
+    --muted:rgba(0,0,0,.45);
+    --subtle:rgba(0,0,0,.25);
+    --serif:'DM Serif Display', Georgia, serif;
+    --sans:'Poppins', system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#d8d5cf;font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+  body{padding:40px;display:flex;flex-direction:column;gap:40px;align-items:center}
+  img{display:block;max-width:100%}
+
+  .page{
+    width:1600px;height:1000px;
+    background:var(--bone);
+    position:relative;overflow:hidden;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,.18), 0 4px 12px rgba(0,0,0,.08);
+  }
+  .page.dark{background:var(--ink);color:#fff}
+  .page.card{background:var(--card)}
+
+  .eyebrow{font-size:11px;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:var(--gold)}
+  .serif{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;line-height:1.08}
+  .muted{color:var(--muted)}
+  .page-num{position:absolute;bottom:36px;right:48px;font-size:10px;letter-spacing:.3em;color:var(--subtle);text-transform:uppercase;z-index:5}
+  .dark .page-num{color:rgba(255,255,255,.35)}
+  .page-tag{position:absolute;top:36px;left:48px;font-size:10px;letter-spacing:.3em;color:var(--subtle);text-transform:uppercase;z-index:5}
+  .dark .page-tag{color:rgba(255,255,255,.4)}
+  .wm{position:absolute;top:36px;right:48px;font-family:var(--serif);font-size:18px;letter-spacing:-.02em;color:var(--ink);z-index:5}
+  .dark .wm{color:#fff}
+  .light-tag{color:rgba(255,255,255,.7) !important}
+
+  /* =============== 01 COVER — full bleed hero === */
+  .cover{display:flex}
+  .cover .media{flex:1.25;position:relative;background:var(--card)}
+  .cover .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .cover .media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg, rgba(250,250,247,0) 60%, rgba(250,250,247,.35) 100%)}
+  .cover .text{flex:1;padding:80px 96px;display:flex;flex-direction:column;justify-content:space-between;background:var(--bone);position:relative}
+  .cover .brand{font-family:var(--serif);font-size:72px;line-height:.95;letter-spacing:-.03em;white-space:nowrap}
+  .cover .eyebrow{margin-bottom:24px}
+  .cover .lede{font-size:16px;line-height:1.9;color:var(--muted);max-width:360px;margin-top:28px}
+  .cover .meta{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding-top:32px;border-top:1px solid var(--line)}
+  .cover .meta h5{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+  .cover .meta p{font-family:var(--serif);font-size:20px;letter-spacing:-.02em}
+  .cover .meta small{font-size:11px;color:var(--muted);display:block;margin-top:4px;font-family:var(--sans)}
+
+  /* =============== 02 MANIFIESTO === */
+  .manifesto{display:grid;grid-template-columns:1.1fr 1fr}
+  .manifesto .left{background:var(--ink);color:#fff;padding:96px 88px;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+  .manifesto .left .eyebrow{color:var(--gold);margin-bottom:32px}
+  .manifesto .quote{font-family:var(--serif);font-size:96px;line-height:1.02;letter-spacing:-.03em}
+  .manifesto .quote em{color:var(--gold);font-style:normal}
+  .manifesto .sub{font-size:15px;line-height:1.9;color:rgba(255,255,255,.5);max-width:380px;margin-top:32px}
+  .manifesto .sig{font-family:var(--serif);font-size:20px;color:#fff;margin-top:48px;opacity:.7}
+  .manifesto .right{position:relative;background:var(--card)}
+  .manifesto .right img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .manifesto .right::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg, rgba(26,26,26,.2) 0%, rgba(26,26,26,0) 30%)}
+
+  /* =============== 03 LOGOTIPO === */
+  .logo-page{display:grid;grid-template-rows:auto 1fr auto}
+  .logo-head{padding:80px 96px 40px}
+  .logo-head h2{font-family:var(--serif);font-size:56px;letter-spacing:-.02em;margin-top:14px;max-width:900px;line-height:1.1}
+  .logo-split{display:grid;grid-template-columns:1fr 1fr}
+  .logo-cell{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px}
+  .logo-cell.light{background:var(--bone);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .logo-cell.dark{background:var(--ink)}
+  .logo-word{font-family:var(--serif);font-size:96px;letter-spacing:-.02em;line-height:1}
+  .logo-cell.light .logo-word{color:var(--ink)}
+  .logo-cell.dark .logo-word{color:#fff}
+  .logo-cell .cap{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--subtle)}
+  .logo-cell.dark .cap{color:rgba(255,255,255,.35)}
+  .logo-specs{padding:40px 96px;display:grid;grid-template-columns:repeat(3,1fr);gap:48px;background:var(--card)}
+  .spec h4{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+  .spec p{font-size:13px;line-height:1.8;color:var(--muted)}
+  .spec .demo{display:flex;align-items:center;gap:10px;margin-top:14px}
+  .spec .bracket{width:14px;height:26px;border:1px solid var(--ink)}
+  .spec .bracket.l{border-right:none}
+  .spec .bracket.r{border-left:none}
+  .spec .mark{font-family:var(--serif);font-size:26px}
+  .spec .minlogo{font-family:var(--serif);font-size:20px;letter-spacing:-.02em}
+
+  /* =============== 04 PALETA === */
+  .palette{display:grid;grid-template-columns:440px 1fr}
+  .palette .media{position:relative;overflow:hidden}
+  .palette .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.95) contrast(1.02)}
+  .palette .body{padding:80px 72px;display:flex;flex-direction:column;gap:36px}
+  .palette h2{font-family:var(--serif);font-size:56px;letter-spacing:-.02em;line-height:1.05}
+  .palette-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:14px;flex:1}
+  .swatch{padding:24px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid var(--line);min-height:260px}
+  .swatch .name{font-family:var(--serif);font-size:30px;letter-spacing:-.02em}
+  .swatch .role{font-size:10px;letter-spacing:.25em;text-transform:uppercase}
+  .swatch .hex{font-family:var(--sans);font-size:12px;letter-spacing:.15em;font-weight:500}
+  .swatch .rgb{font-size:10px;opacity:.6;margin-top:2px}
+  .swatch.ink{background:var(--ink);color:#fff} .swatch.ink .role{color:var(--gold)}
+  .swatch.bone{background:var(--bone);color:var(--ink)} .swatch.bone .role{color:var(--gold)}
+  .swatch.card2{background:var(--card);color:var(--ink)} .swatch.card2 .role{color:var(--gold)}
+  .swatch.gold{background:var(--gold);color:var(--ink)} .swatch.gold .role{color:var(--ink)}
+  .swatch.golddeep{background:var(--gold-deep);color:#fff} .swatch.golddeep .role{color:var(--ink)}
+  .swatch.lineS{background:#fff;color:var(--ink)} .swatch.lineS .role{color:var(--gold)}
+
+  /* =============== 05 TIPOGRAFÍA === */
+  .type{padding:80px 96px;display:grid;grid-template-columns:1fr 1fr;gap:80px}
+  .type-col h3{font-family:var(--serif);font-size:48px;margin-bottom:6px;letter-spacing:-.02em}
+  .type-col .meta{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:24px}
+  .glyphs{font-family:var(--serif);font-size:180px;line-height:1;letter-spacing:-.03em;color:var(--ink);margin:18px 0 24px;border-bottom:1px solid var(--line);padding-bottom:24px}
+  .glyphs-sans{font-family:var(--sans);font-size:180px;line-height:1;font-weight:500;letter-spacing:-.04em;color:var(--ink);margin:18px 0 24px;border-bottom:1px solid var(--line);padding-bottom:24px}
+  .type-scale{display:flex;flex-direction:column;gap:18px}
+  .scale-row{display:grid;grid-template-columns:80px 1fr;gap:20px;align-items:baseline}
+  .scale-row .label{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted)}
+  .s-h1{font-family:var(--serif);font-size:44px;letter-spacing:-.02em;line-height:1.1}
+  .s-h2{font-family:var(--serif);font-size:28px;letter-spacing:-.02em}
+  .s-body{font-family:var(--sans);font-size:14px;line-height:1.9;color:rgba(0,0,0,.7)}
+  .s-eye{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:var(--gold)}
+  .s-btn{display:inline-block;background:var(--ink);color:#fff;font-size:13px;font-weight:600;padding:14px 28px;border-radius:3px;letter-spacing:.05em}
+  .weights{display:flex;gap:20px;font-size:14px;color:var(--muted)}
+  .weights span{font-family:var(--sans)}
+  .weights .w400{font-weight:400} .weights .w500{font-weight:500} .weights .w600{font-weight:600} .weights .w700{font-weight:700}
+
+  /* =============== 06 VOZ Y TONO === */
+  .voice{padding:80px 96px;display:flex;flex-direction:column;gap:40px}
+  .voice-head h2{font-family:var(--serif);font-size:64px;letter-spacing:-.02em;line-height:1.05}
+  .voice-head p{margin-top:16px;font-size:14px;color:var(--muted);max-width:640px;line-height:1.9}
+  .voice-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);flex:1}
+  .voice-col{background:var(--bone);padding:40px}
+  .voice-col.no{background:var(--card)}
+  .voice-col h4{font-family:var(--serif);font-size:30px;margin-bottom:22px;display:flex;align-items:center;gap:14px}
+  .voice-col h4 .tick{font-family:var(--sans);font-weight:600;font-size:14px;color:var(--gold);border:1px solid var(--gold);border-radius:50%;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center}
+  .voice-col.no h4 .tick{color:var(--muted);border-color:var(--line)}
+  .voice-list{display:flex;flex-direction:column;gap:14px}
+  .voice-item{font-size:14px;line-height:1.6;padding-left:18px;position:relative}
+  .voice-item::before{content:"—";position:absolute;left:0;color:var(--gold)}
+  .voice-col.no .voice-item::before{color:rgba(0,0,0,.25)}
+
+  /* =============== 07 MENSAJES === */
+  .msg{display:grid;grid-template-columns:1fr 1.2fr}
+  .msg .media{position:relative;overflow:hidden;background:var(--card)}
+  .msg .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .msg .body{padding:72px 72px;display:flex;flex-direction:column;gap:28px;background:var(--bone)}
+  .msg h2{font-family:var(--serif);font-size:56px;letter-spacing:-.02em;line-height:1.05}
+  .msg-list{display:flex;flex-direction:column;gap:0;flex:1;border-top:1px solid var(--line)}
+  .msg-card{padding:22px 0;display:flex;align-items:baseline;gap:28px;border-bottom:1px solid var(--line)}
+  .msg-card .num{font-family:var(--serif);font-size:22px;color:var(--gold);min-width:40px}
+  .msg-card .text{font-family:var(--serif);font-size:28px;letter-spacing:-.02em;flex:1;line-height:1.15}
+  .msg-card .tag{font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);min-width:100px;text-align:right}
+
+  /* =============== 08 PRODUCTO === */
+  .prod{padding:72px 96px;display:flex;flex-direction:column;gap:32px}
+  .prod-head{display:flex;justify-content:space-between;align-items:flex-end}
+  .prod-head h2{font-family:var(--serif);font-size:56px;letter-spacing:-.02em;line-height:1.05}
+  .prod-head p{font-size:13px;color:var(--muted);max-width:360px;line-height:1.8;text-align:right}
+  .prod-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px;flex:1}
+  .prod-cell{background:var(--card);position:relative;overflow:hidden}
+  .prod-cell img{width:100%;height:100%;object-fit:cover}
+  .prod-cell .badge{position:absolute;top:16px;left:16px;font-size:9px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;background:var(--ink);color:var(--gold);padding:6px 10px;border-radius:3px;z-index:2}
+  .prod-cell .meta{position:absolute;bottom:18px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:flex-end;z-index:2;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+  .prod-cell .meta .n{font-family:var(--serif);font-size:28px}
+  .prod-cell .meta .t{font-size:9px;letter-spacing:.25em;text-transform:uppercase;opacity:.8}
+  .prod-cell .meta .r{text-align:right}
+
+  /* =============== 09 PRINTS === */
+  .prints{display:grid;grid-template-columns:1.25fr 1fr}
+  .prints .hero{position:relative;overflow:hidden;background:var(--card)}
+  .prints .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .prints .hero .hlabel{position:absolute;bottom:24px;left:24px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.4);z-index:2}
+  .prints .hero .hlabel .e{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+  .prints .hero .hlabel .n{font-family:var(--serif);font-size:40px;letter-spacing:-.02em;line-height:1.05}
+  .prints .side{padding:72px 64px;display:flex;flex-direction:column;gap:28px;background:var(--bone);position:relative}
+  .prints .side h2{font-family:var(--serif);font-size:48px;letter-spacing:-.02em;line-height:1.05;margin-top:10px}
+  .prints .side p{font-size:13px;color:var(--muted);line-height:1.9;max-width:400px}
+  .prints .thumb{position:relative;overflow:hidden;background:var(--card);flex:1;min-height:280px}
+  .prints .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .prints .thumb .tlabel{position:absolute;top:18px;left:18px;z-index:2}
+  .prints .thumb .tlabel .e{font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:#fff;background:var(--ink);padding:5px 9px;border-radius:3px}
+  .prints .list{display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--line);padding-top:20px}
+  .prints .list .item{display:flex;justify-content:space-between;align-items:baseline;padding:4px 0;font-size:12px}
+  .prints .list .item .l{font-family:var(--serif);font-size:18px;color:var(--ink)}
+  .prints .list .item .r{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted)}
+
+  /* =============== 10 PILARES === */
+  .pillars{padding:72px 96px;display:flex;flex-direction:column;gap:32px}
+  .pillars-head h2{font-family:var(--serif);font-size:56px;letter-spacing:-.02em;line-height:1.05}
+  .pillars-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);flex:1}
+  .pillar{padding:40px 28px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;border-right:1px solid var(--line)}
+  .pillar:last-child{border-right:none}
+  .pillar .icon{width:28px;height:28px;color:var(--gold);stroke-width:1}
+  .pillar h3{font-family:var(--serif);font-size:28px;letter-spacing:-.02em;line-height:1.15}
+  .pillar p{font-size:12px;color:var(--muted);line-height:1.8}
+  .pillar .num{font-size:10px;letter-spacing:.3em;color:var(--subtle)}
+
+  /* =============== 10 SOCIAL === */
+  .social{padding:56px 72px;display:flex;flex-direction:column;gap:22px}
+  .social-head h2{font-family:var(--serif);font-size:44px;letter-spacing:-.02em}
+  .social-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:18px;flex:1}
+  .hero-mock{position:relative;overflow:hidden;border:1px solid var(--line)}
+  .hero-mock .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+  .hero-mock .shade{position:absolute;inset:0;background:linear-gradient(90deg, rgba(26,26,26,.65) 0%, rgba(26,26,26,.25) 55%, rgba(26,26,26,0) 100%);z-index:1}
+  .hero-mock .content{position:relative;z-index:2;padding:40px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;color:#fff}
+  .hero-mock .eyebrow{color:var(--gold)}
+  .hero-mock .h{font-family:var(--serif);font-size:56px;letter-spacing:-.02em;line-height:1.05;margin-top:12px}
+  .hero-mock .p{font-size:12px;color:rgba(255,255,255,.7);margin-top:14px;max-width:300px;line-height:1.8}
+  .hero-mock .cta{margin-top:20px;display:inline-block;background:#fff;color:var(--ink);font-size:11px;font-weight:600;padding:12px 22px;border-radius:3px;align-self:flex-start;letter-spacing:.05em}
+  .right-stack{display:flex;flex-direction:column;gap:12px}
+  .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1}
+  .pgrid .pc{background:var(--card);border:1px solid var(--line);aspect-ratio:1;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+  .pgrid .pc img{width:100%;height:100%;object-fit:cover;filter:saturate(.95)}
+  .pgrid .pc .t{position:absolute;bottom:10px;left:12px;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.5);z-index:2}
+  .pgrid .pc .pr{position:absolute;bottom:10px;right:12px;font-family:var(--serif);font-size:16px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.5);z-index:2}
+  .ticker{background:var(--ink);color:rgba(255,255,255,.5);padding:12px 0;overflow:hidden;white-space:nowrap;font-size:10px;letter-spacing:.25em;text-transform:uppercase}
+  .ticker span{padding:0 18px}
+  .ticker .d{color:var(--gold);opacity:.5}
+
+  /* =============== 11 CONTACTO === */
+  .contact{display:grid;grid-template-columns:1fr 1fr}
+  .contact .media{position:relative;overflow:hidden;background:var(--card)}
+  .contact .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .contact .body{background:var(--ink);color:#fff;padding:80px;display:flex;flex-direction:column;justify-content:space-between}
+  .contact .big{font-family:var(--serif);font-size:96px;letter-spacing:-.03em;line-height:.98}
+  .contact .big em{color:var(--gold);font-style:normal}
+  .contact .info{display:grid;grid-template-columns:1fr 1fr;gap:32px;border-top:1px solid rgba(255,255,255,.1);padding-top:32px;margin-top:32px}
+  .contact .col h5{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+  .contact .col p{font-family:var(--serif);font-size:22px;letter-spacing:-.02em;line-height:1.25}
+  .contact .col small{font-size:12px;color:rgba(255,255,255,.5);line-height:1.8;display:block;margin-top:4px;font-family:var(--sans)}
+
+  @media print{
+    body{background:#fff;padding:0;gap:0}
+    .page{box-shadow:none;page-break-after:always;break-after:page}
+    .page:last-child{page-break-after:auto}
+    @page{size:1600px 1000px;margin:0}
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════════ 01 · COVER ════════════ -->
+<section class="page cover">
+  <div class="page-tag light-tag">Brand Kit · v1.0</div>
+  <div class="media">
+    <img src="public/brand-kit-photos/hero-wrist.png" alt="" />
+  </div>
+  <div class="text">
+    <div>
+      <div class="eyebrow">Drop 01 · SS26</div>
+      <h1 class="brand">Whoopstraps.</h1>
+      <p class="lede">Correas custom para WHOOP. Diseños exclusivos en ediciones limitadas, compatibles con WHOOP 4.0 y 5.0.</p>
+    </div>
+    <div class="meta">
+      <div>
+        <h5>Guía</h5>
+        <p>Identidad Visual</p>
+        <small>12 páginas · Edición 01</small>
+      </div>
+      <div>
+        <h5>Territorio</h5>
+        <p>España &amp; Europa</p>
+        <small>SS26 · 2026</small>
+      </div>
+    </div>
+  </div>
+  <div class="page-num">01 / 12</div>
+</section>
+
+<!-- ════════════ 02 · MANIFIESTO ════════════ -->
+<section class="page manifesto">
+  <div class="left">
+    <div>
+      <div class="page-tag" style="position:static;color:var(--gold);margin-bottom:0">Manifiesto</div>
+    </div>
+    <div>
+      <h2 class="quote">El equipo<br/>que llevas<br/><em>dice quién<br/>eres.</em></h2>
+      <p class="sub">WHOOP mide tu rendimiento. Nosotros lo vestimos. Correas premium para quienes no se conforman con lo ordinario. Materiales exclusivos, ediciones limitadas, cero ruido.</p>
+      <div class="sig">— Whoopstraps</div>
+    </div>
+  </div>
+  <div class="right">
+    <img src="public/brand-kit-photos/lifestyle-interior.png" alt="" />
+  </div>
+  <div class="wm" style="color:#fff">Whoopstraps</div>
+  <div class="page-num" style="color:rgba(255,255,255,.4)">02 / 12</div>
+</section>
+
+<!-- ════════════ 03 · LOGOTIPO ════════════ -->
+<section class="page logo-page">
+  <div class="wm">Whoopstraps</div>
+  <div class="logo-head">
+    <div class="eyebrow">Logotipo &amp; Wordmark</div>
+    <h2 class="serif">Un nombre tipográfico.<br/>Sin adornos.</h2>
+  </div>
+  <div class="logo-split">
+    <div class="logo-cell light">
+      <div class="logo-word">Whoopstraps</div>
+      <div class="cap">Sobre Bone · #FAFAF7</div>
+    </div>
+    <div class="logo-cell dark">
+      <div class="logo-word" style="color:#fff">Whoopstraps</div>
+      <div class="cap">Sobre Ink · #1A1A1A</div>
+    </div>
+  </div>
+  <div class="logo-specs">
+    <div class="spec">
+      <h4>Construcción</h4>
+      <p>DM Serif Display Regular. Tracking –0.02em. Leading 1.0. Sin efectos, sin contornos, sin sombras.</p>
+      <div class="demo"><span class="mark">Whoopstraps</span></div>
+    </div>
+    <div class="spec">
+      <h4>Zona de protección</h4>
+      <p>Margen mínimo igual a la altura de la <em>x</em>. Respiración alrededor. Nada toca el wordmark.</p>
+      <div class="demo">
+        <span class="bracket l"></span>
+        <span class="mark">W</span>
+        <span class="bracket r"></span>
+      </div>
+    </div>
+    <div class="spec">
+      <h4>Tamaño mínimo</h4>
+      <p>20 px en digital. 12 mm en impresión. Por debajo pierde la elegancia del serif.</p>
+      <div class="demo"><span class="minlogo">Whoopstraps</span></div>
+    </div>
+  </div>
+  <div class="page-num">03 / 12</div>
+</section>
+
+<!-- ════════════ 04 · PALETA ════════════ -->
+<section class="page palette">
+  <div class="wm">Whoopstraps</div>
+  <div class="page-tag">Paleta</div>
+  <div class="media">
+    <img src="public/brand-kit-photos/module-detail.png" alt="" />
+  </div>
+  <div class="body">
+    <div>
+      <div class="eyebrow" style="margin-bottom:14px">Sistema Cromático</div>
+      <h2>Seis colores.<br/>Nada más.</h2>
+    </div>
+    <div class="palette-grid">
+      <div class="swatch ink">
+        <div class="role">Tinta principal</div>
+        <div><div class="name">Ink</div><div class="hex">#1A1A1A</div><div class="rgb">rgb(26, 26, 26)</div></div>
+      </div>
+      <div class="swatch bone">
+        <div class="role">Fondo base</div>
+        <div><div class="name">Bone</div><div class="hex">#FAFAF7</div><div class="rgb">rgb(250, 250, 247)</div></div>
+      </div>
+      <div class="swatch card2">
+        <div class="role">Fondo secundario</div>
+        <div><div class="name">Card</div><div class="hex">#F3F1ED</div><div class="rgb">rgb(243, 241, 237)</div></div>
+      </div>
+      <div class="swatch gold">
+        <div class="role">Acento · CTA</div>
+        <div><div class="name">Gold</div><div class="hex">#C8A455</div><div class="rgb">rgb(200, 164, 85)</div></div>
+      </div>
+      <div class="swatch golddeep">
+        <div class="role">Hover · Detalle</div>
+        <div><div class="name">Gold Deep</div><div class="hex">#A88A3D</div><div class="rgb">rgb(168, 138, 61)</div></div>
+      </div>
+      <div class="swatch lineS">
+        <div class="role">Bordes · Líneas</div>
+        <div><div class="name">Line</div><div class="hex">rgba(0,0,0,.06)</div><div class="rgb">hairline 1 px</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="page-num">04 / 12</div>
+</section>
+
+<!-- ════════════ 05 · TIPOGRAFÍA ════════════ -->
+<section class="page type">
+  <div class="page-tag">Tipografía</div>
+  <div class="wm">Whoopstraps</div>
+  <div class="type-col">
+    <div class="meta">Display · Serif</div>
+    <h3>DM Serif Display</h3>
+    <p class="s-body" style="margin-bottom:12px">Titulares, cifras de precio, pull-quotes. Peso único Regular. Tracking cerrado, leading compacto.</p>
+    <div class="glyphs">Aa 123 €</div>
+    <div class="type-scale">
+      <div class="scale-row"><span class="label">H1 · 44</span><span class="s-h1">Correas custom.</span></div>
+      <div class="scale-row"><span class="label">H2 · 28</span><span class="s-h2">Drop 01 — SS26</span></div>
+      <div class="scale-row"><span class="label">Price · 22</span><span class="s-h2" style="font-size:22px">€59</span></div>
+    </div>
+  </div>
+  <div class="type-col">
+    <div class="meta">Texto · Sans</div>
+    <h3>Poppins</h3>
+    <p class="s-body" style="margin-bottom:12px">Texto, interfaz, etiquetas. Pesos 400 · 500 · 600 · 700. Eyebrows en 600 uppercase con 0.25em tracking.</p>
+    <div class="glyphs-sans">Aa 123 €</div>
+    <div class="type-scale">
+      <div class="scale-row"><span class="label">Eyebrow · 11</span><span class="s-eye">Edición Limitada</span></div>
+      <div class="scale-row"><span class="label">Body · 14</span><span class="s-body" style="color:var(--ink);line-height:1.9">Diseños exclusivos. Edición limitada. Compatibles con WHOOP 4.0 y 5.0.</span></div>
+      <div class="scale-row"><span class="label">Button · 13</span><span class="s-btn">Ver colección →</span></div>
+      <div class="scale-row"><span class="label">Pesos</span>
+        <span class="weights"><span class="w400">400</span><span class="w500">500</span><span class="w600">600</span><span class="w700">700</span></span>
+      </div>
+    </div>
+  </div>
+  <div class="page-num">05 / 12</div>
+</section>
+
+<!-- ════════════ 06 · VOZ Y TONO ════════════ -->
+<section class="page voice">
+  <div class="page-tag">Voz y Tono</div>
+  <div class="wm">Whoopstraps</div>
+  <div class="voice-head">
+    <div class="eyebrow" style="margin-bottom:14px">Cómo hablamos</div>
+    <h2 class="serif">Editorial. Confidencial.<br/>Sin alardes.</h2>
+    <p>Hablamos como quien ya no necesita convencer. Frases cortas, puntuación seca, ritmo pausado. Español neutro con guiños a la cultura deportiva. Nunca superlativos vacíos.</p>
+  </div>
+  <div class="voice-grid">
+    <div class="voice-col">
+      <h4><span class="tick">✓</span>Hacemos</h4>
+      <div class="voice-list">
+        <div class="voice-item">Frases declarativas. Punto final.</div>
+        <div class="voice-item">Primera persona plural — nosotros.</div>
+        <div class="voice-item">Lenguaje concreto: materiales, compatibilidad, días de envío.</div>
+        <div class="voice-item">Silencios. Dejar que respire el espacio en blanco.</div>
+        <div class="voice-item">Referencias al rendimiento, al diseño, al detalle.</div>
+      </div>
+    </div>
+    <div class="voice-col no">
+      <h4><span class="tick">×</span>Evitamos</h4>
+      <div class="voice-list">
+        <div class="voice-item">Superlativos vacíos: el mejor, increíble, revolucionario.</div>
+        <div class="voice-item">Exclamaciones, emojis, hashtags de relleno.</div>
+        <div class="voice-item">Jerga técnica sin necesidad o anglicismos forzados.</div>
+        <div class="voice-item">Urgencia fabricada — últimas unidades, corre.</div>
+        <div class="voice-item">Comparaciones con la marca madre WHOOP.</div>
+      </div>
+    </div>
+  </div>
+  <div class="page-num">06 / 12</div>
+</section>
+
+<!-- ════════════ 07 · MENSAJES CLAVE ════════════ -->
+<section class="page msg">
+  <div class="media">
+    <img src="public/brand-kit-photos/print-flavor.png" alt="" />
+  </div>
+  <div class="body">
+    <div class="wm" style="position:static;color:var(--subtle);text-align:right;font-size:12px">07 — Mensajes</div>
+    <div>
+      <div class="eyebrow" style="margin-bottom:14px">Taglines &amp; Claims</div>
+      <h2>Cinco frases<br/>oficiales.</h2>
+    </div>
+    <div class="msg-list">
+      <div class="msg-card"><span class="num">01</span><span class="text">Correas custom para WHOOP.</span><span class="tag">Tagline principal</span></div>
+      <div class="msg-card"><span class="num">02</span><span class="text">El equipo que llevas dice quién eres.</span><span class="tag">Manifiesto</span></div>
+      <div class="msg-card"><span class="num">03</span><span class="text">WHOOP mide tu rendimiento. Nosotros lo vestimos.</span><span class="tag">Posicionamiento</span></div>
+      <div class="msg-card"><span class="num">04</span><span class="text">Diseños exclusivos. Edición limitada.</span><span class="tag">Producto</span></div>
+      <div class="msg-card"><span class="num">05</span><span class="text">Compatible con WHOOP 4.0 y 5.0.</span><span class="tag">Técnico</span></div>
+    </div>
+  </div>
+  <div class="page-num">07 / 12</div>
+</section>
+
+<!-- ════════════ 08 · PRODUCTO ════════════ -->
+<section class="page prod">
+  <div class="page-tag">Dirección de Producto</div>
+  <div class="wm">Whoopstraps</div>
+  <div class="prod-head">
+    <div>
+      <div class="eyebrow" style="margin-bottom:14px">Fotografía</div>
+      <h2 class="serif">Producto centrado.<br/>Silencio alrededor.</h2>
+    </div>
+    <p>Tres registros fotográficos: llevado, estudio, objeto. Luz natural lateral, fondos cálidos neutros, mínima dirección de arte. El producto respira.</p>
+  </div>
+  <div class="prod-grid">
+
+    <div class="prod-cell">
+      <span class="badge">Llevado</span>
+      <img src="public/brand-kit-photos/hero-wrist.png" alt="" />
+      <div class="meta">
+        <div><div class="t">Onyx</div></div>
+        <div class="r"><div class="n">€59</div><div class="t">Ref · WS01</div></div>
+      </div>
+    </div>
+
+    <div class="prod-cell">
+      <span class="badge">Módulo</span>
+      <img src="public/brand-kit-photos/module-detail.png" alt="" />
+      <div class="meta">
+        <div><div class="t">WHOOP 5.0</div></div>
+        <div class="r"><div class="n">Detalle</div><div class="t">Bezel · W</div></div>
+      </div>
+    </div>
+
+    <div class="prod-cell">
+      <span class="badge">Print</span>
+      <img src="public/brand-kit-photos/print-surfers.png" alt="" />
+      <div class="meta">
+        <div><div class="t">Surf Series</div></div>
+        <div class="r"><div class="n">€69</div><div class="t">Ref · WS02</div></div>
+      </div>
+    </div>
+
+  </div>
+  <div class="page-num">08 / 12</div>
+</section>
+
+<!-- ════════════ 09 · PRINTS & MOTIVOS ════════════ -->
+<section class="page prints">
+  <div class="page-tag">Prints &amp; Motivos</div>
+  <div class="wm">Whoopstraps</div>
+
+  <div class="hero">
+    <img src="public/brand-kit-photos/print-surfers.png" alt="" />
+    <div class="hlabel">
+      <div class="e">Drop 01 · Surf Series</div>
+      <div class="n">Nueve surfistas<br/>en fila india.</div>
+    </div>
+  </div>
+
+  <div class="side">
+    <div>
+      <div class="eyebrow">Prints &amp; Motivos</div>
+      <h2>Cada drop<br/>estrena una serie.</h2>
+      <p style="margin-top:18px">Pequeños mundos dibujados a mano, tejidos en la correa. No son gráficos, son micro-historias. Edición limitada, numerada por serie.</p>
+    </div>
+
+    <div class="thumb">
+      <img src="public/brand-kit-photos/print-flavor.png" alt="" />
+      <div class="tlabel"><span class="e">Flavor</span></div>
+    </div>
+
+    <div class="list">
+      <div class="item"><span class="l">Surf Series</span><span class="r">Drop 01 · Activo</span></div>
+      <div class="item"><span class="l">Flavor</span><span class="r">Drop 01 · Activo</span></div>
+      <div class="item"><span class="l">Monogram W</span><span class="r">Esencial · Activo</span></div>
+      <div class="item"><span class="l">Próximo</span><span class="r">Drop 02 · FW26</span></div>
+    </div>
+  </div>
+
+  <div class="page-num">09 / 12</div>
+</section>
+
+<!-- ════════════ 10 · PILARES ════════════ -->
+<section class="page pillars">
+  <div class="page-tag">Pilares de Confianza</div>
+  <div class="wm">Whoopstraps</div>
+  <div class="pillars-head">
+    <div class="eyebrow" style="margin-bottom:14px">Lo que prometemos</div>
+    <h2>Cuatro pilares. Sin letra pequeña.</h2>
+  </div>
+  <div class="pillars-grid">
+
+    <div class="pillar">
+      <div>
+        <svg class="icon" viewBox="0 0 28 28" fill="none" stroke="currentColor">
+          <rect x="2" y="9" width="17" height="10" rx=".5"/>
+          <path d="M19 11h5l3 4v4H19z"/>
+          <circle cx="8" cy="21" r="2"/>
+          <circle cx="22" cy="21" r="2"/>
+        </svg>
+        <div class="num" style="margin-top:20px">01</div>
+        <h3 style="margin-top:8px">Envío rápido</h3>
+      </div>
+      <p>2–4 días hábiles en España y Europa. Tracking desde el primer paso.</p>
+    </div>
+
+    <div class="pillar">
+      <div>
+        <svg class="icon" viewBox="0 0 28 28" fill="none" stroke="currentColor">
+          <rect x="9" y="4" width="10" height="20" rx="1.5"/>
+          <rect x="11.5" y="6.5" width="5" height="15" rx=".5"/>
+          <circle cx="14" cy="14" r="1.8"/>
+        </svg>
+        <div class="num" style="margin-top:20px">02</div>
+        <h3 style="margin-top:8px">Compatible</h3>
+      </div>
+      <p>Diseñado para WHOOP 4.0 y 5.0. Encaje exacto, sin holguras.</p>
+    </div>
+
+    <div class="pillar">
+      <div>
+        <svg class="icon" viewBox="0 0 28 28" fill="none" stroke="currentColor">
+          <path d="M14 3l3 6.5 7 1-5 4.7 1.3 7L14 18.7 7.7 22l1.3-7L4 10.5l7-1z"/>
+        </svg>
+        <div class="num" style="margin-top:20px">03</div>
+        <h3 style="margin-top:8px">Premium</h3>
+      </div>
+      <p>Materiales seleccionados uno a uno. Ediciones limitadas, numeradas.</p>
+    </div>
+
+    <div class="pillar">
+      <div>
+        <svg class="icon" viewBox="0 0 28 28" fill="none" stroke="currentColor">
+          <path d="M5 14a9 9 0 1 0 2.5-6.3"/>
+          <path d="M5 4v5h5"/>
+        </svg>
+        <div class="num" style="margin-top:20px">04</div>
+        <h3 style="margin-top:8px">Devolución</h3>
+      </div>
+      <p>30 días sin preguntas. Si no es tu estilo, vuelve por donde vino.</p>
+    </div>
+
+  </div>
+  <div class="page-num">10 / 12</div>
+</section>
+
+<!-- ════════════ 11 · SOCIAL & ECOMMERCE ════════════ -->
+<section class="page social">
+  <div class="page-tag">Social &amp; Ecommerce</div>
+  <div class="wm">Whoopstraps</div>
+  <div class="social-head">
+    <div class="eyebrow" style="margin-bottom:10px">Aplicación en canales</div>
+    <h2>Web, social, catálogo.</h2>
+  </div>
+
+  <div class="social-grid">
+    <div class="hero-mock">
+      <img class="bgimg" src="public/brand-kit-photos/lifestyle-interior.png" alt="" />
+      <div class="shade"></div>
+      <div class="content">
+        <div class="eyebrow">Drop 01 — SS26</div>
+        <div class="h">Correas custom<br/>para WHOOP.</div>
+        <div class="p">Diseños exclusivos. Edición limitada. Compatibles con WHOOP 4.0 y 5.0.</div>
+        <a class="cta">Ver colección →</a>
+      </div>
+    </div>
+
+    <div class="right-stack">
+      <div class="pgrid">
+        <div class="pc">
+          <img src="public/brand-kit-photos/hero-wrist.png" alt="" />
+          <span class="t">Llevado</span><span class="pr">€59</span>
+        </div>
+        <div class="pc">
+          <img src="public/brand-kit-photos/print-surfers.png" alt="" />
+          <span class="t">Surf</span><span class="pr">€69</span>
+        </div>
+        <div class="pc">
+          <img src="public/brand-kit-photos/print-flavor.png" alt="" />
+          <span class="t">Flavor</span><span class="pr">€69</span>
+        </div>
+        <div class="pc">
+          <img src="public/brand-kit-photos/packaging.png" alt="" />
+          <span class="t">Packaging</span><span class="pr">Caja</span>
+        </div>
+      </div>
+      <div class="ticker">
+        <span>WHOOP 4.0 &amp; 5.0</span><span class="d">◆</span>
+        <span>Premium</span><span class="d">◆</span>
+        <span>Drop 01</span><span class="d">◆</span>
+        <span>Edición Limitada</span><span class="d">◆</span>
+        <span>España &amp; Europa</span>
+      </div>
+    </div>
+  </div>
+  <div class="page-num">11 / 12</div>
+</section>
+
+<!-- ════════════ 12 · CONTACTO ════════════ -->
+<section class="page contact">
+  <div class="media">
+    <img src="public/brand-kit-photos/packaging.png" alt="" />
+  </div>
+  <div class="body">
+    <div class="wm" style="color:#fff">Whoopstraps</div>
+    <div class="page-tag light-tag">Contacto</div>
+    <div>
+      <div class="eyebrow" style="margin-bottom:24px">Fin del documento</div>
+      <div class="big">Gracias por<br/>llevar la<br/><em>marca.</em></div>
+    </div>
+    <div>
+      <div class="info">
+        <div class="col">
+          <h5>Web</h5>
+          <p>whoopstraps.com</p>
+          <small>Tienda oficial · Drop 01 SS26</small>
+        </div>
+        <div class="col">
+          <h5>Soporte</h5>
+          <p>hola@whoopstraps.com</p>
+          <small>Devolución 30 días</small>
+        </div>
+        <div class="col">
+          <h5>Envíos</h5>
+          <p>España &amp; Europa</p>
+          <small>2 — 4 días hábiles</small>
+        </div>
+        <div class="col">
+          <h5>Edición</h5>
+          <p>Brand Kit v1.0</p>
+          <small>12 páginas · 2026</small>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="page-num" style="color:rgba(255,255,255,.4)">12 / 12</div>
+</section>
+
+</body>
+</html>

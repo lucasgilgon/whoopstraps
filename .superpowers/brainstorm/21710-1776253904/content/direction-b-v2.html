@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Whoopstraps — B Detail v2</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Arial Black', Arial, sans-serif; background: #111; color: #fff; padding: 28px 20px; }
+
+  .page-label { font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #888; margin-bottom: 6px; }
+  .page-title { font-size: 20px; font-weight: 900; color: #fff; margin-bottom: 4px; }
+  .page-sub { font-size: 13px; color: #777; margin-bottom: 28px; }
+
+  .site { max-width: 860px; margin: 0 auto; border: 1px solid #333; border-radius: 6px; overflow: hidden; background: #000; }
+
+  /* ── NAV ── */
+  .nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 28px; height: 54px;
+    border-bottom: 1px solid #222; background: #000;
+  }
+  .nav-logo { font-size: 14px; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links span { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #888; }
+  .nav-cart { font-size: 11px; font-weight: 800; letter-spacing: 0.15em; text-transform: uppercase; color: #000; background: #fff; padding: 8px 16px; }
+
+  /* ── HERO ── */
+  .hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 400px; }
+  .hero-left {
+    padding: 44px 36px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    border-right: 1px solid #1a1a1a;
+  }
+  .hero-right {
+    background: #0a0a0a;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .hero-glow {
+    position: absolute; width: 200px; height: 200px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.04) 0%, transparent 70%);
+  }
+  .season { font-size: 10px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: #666; margin-bottom: 20px; }
+  .hero-h1 { font-size: 60px; font-weight: 900; line-height: 0.9; letter-spacing: -0.04em; text-transform: uppercase; color: #fff; margin-bottom: 28px; }
+  .hero-h1 .muted { color: #2a2a2a; }
+  .hero-desc { font-size: 12px; color: #666; line-height: 1.7; margin-bottom: 28px; max-width: 240px; }
+  .btn-w { display: block; background: #fff; color: #000; font-size: 11px; font-weight: 900; letter-spacing: 0.2em; text-transform: uppercase; padding: 15px 24px; text-align: center; margin-bottom: 10px; }
+  .btn-ghost { display: block; color: #666; font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; padding: 10px 0; border-bottom: 1px solid #2a2a2a; }
+
+  .strap-hero {
+    width: 84px; height: 168px; z-index: 1;
+    background: linear-gradient(170deg, #f2f2f2 0%, #d8d8d8 100%);
+    border-radius: 8px;
+    box-shadow: 0 0 80px rgba(255,255,255,0.05), 0 24px 60px rgba(0,0,0,0.9);
+  }
+  .strap-label {
+    position: absolute; bottom: 24px; right: 24px; z-index: 2;
+    font-size: 8px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #555;
+    text-align: right; line-height: 1.6;
+  }
+
+  /* ── TICKER ── */
+  .ticker {
+    border-top: 1px solid #1a1a1a; border-bottom: 1px solid #1a1a1a;
+    padding: 11px 0; overflow: hidden; background: #050505;
+  }
+  .ticker-inner { display: inline-flex; gap: 36px; white-space: nowrap; animation: tick 14s linear infinite; }
+  @keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .tick-item { font-size: 10px; font-weight: 800; letter-spacing: 0.25em; text-transform: uppercase; color: #444; }
+  .tick-sep { color: #2a2a2a; font-weight: 400; }
+
+  /* ── PRODUCTS ── */
+  .products { padding: 44px 28px; }
+  .prod-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 24px; }
+  .prod-eyebrow { font-size: 10px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: #555; margin-bottom: 6px; }
+  .prod-title { font-size: 28px; font-weight: 900; letter-spacing: -0.03em; text-transform: uppercase; color: #fff; }
+  .prod-see-all { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #555; border-bottom: 1px solid #333; padding-bottom: 2px; }
+
+  .prod-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+  .prod-card { background: #080808; }
+  .card-img {
+    aspect-ratio: 3/4; display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .card-img:hover .hover-cta { opacity: 1; }
+  .strap-w { width: 54px; height: 116px; background: linear-gradient(170deg, #f0f0f0, #d5d5d5); border-radius: 6px; box-shadow: 0 10px 28px rgba(0,0,0,0.6); }
+  .strap-b { width: 54px; height: 116px; background: linear-gradient(170deg, #252525, #0a0a0a); border-radius: 6px; box-shadow: 0 10px 28px rgba(0,0,0,0.8); border: 1px solid #2a2a2a; }
+  .hover-cta {
+    position: absolute; inset: 0; background: rgba(0,0,0,0.65);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity 0.25s;
+  }
+  .hover-cta span {
+    font-size: 10px; font-weight: 900; letter-spacing: 0.2em; text-transform: uppercase; color: #fff;
+    border: 1px solid rgba(255,255,255,0.5); padding: 11px 22px;
+  }
+  .card-meta { padding: 16px 18px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #111; }
+  .card-name { font-size: 10px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: #fff; line-height: 1.4; }
+  .card-price { font-size: 13px; font-weight: 800; color: #fff; }
+
+  /* ── STATEMENT ── */
+  .statement {
+    padding: 56px 28px; border-top: 1px solid #1a1a1a;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
+  }
+  .stmt-h { font-size: 40px; font-weight: 900; line-height: 0.93; letter-spacing: -0.03em; text-transform: uppercase; color: #fff; }
+  .stmt-h .fade { color: #2a2a2a; }
+  .stmt-body { font-size: 12px; color: #666; line-height: 1.8; }
+  .stmt-rule { width: 32px; height: 1px; background: #333; margin: 20px 0; }
+  .stmt-since { font-size: 10px; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; color: #444; }
+
+  /* ── FOOTER ── */
+  .mock-footer { padding: 24px 28px; border-top: 1px solid #1a1a1a; display: flex; justify-content: space-between; align-items: center; }
+  .footer-logo { font-size: 12px; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; color: #333; }
+  .footer-copy { font-size: 10px; color: #333; letter-spacing: 0.08em; }
+
+  /* ── NOTES ── */
+  .notes { max-width: 860px; margin: 24px auto 0; display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; }
+  .note { background: #1a1a1a; border-radius: 4px; padding: 14px; }
+  .note-icon { font-size: 18px; margin-bottom: 8px; }
+  .note-title { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #fff; margin-bottom: 4px; }
+  .note-text { font-size: 11px; color: #666; line-height: 1.5; }
+</style>
+</head>
+<body>
+  <p class="page-label">Dirección B — Editorial Negro</p>
+  <p class="page-title">Mockup rediseño Whoopstraps</p>
+  <p class="page-sub">Scroll para ver todas las secciones. ¿Te convence? Dímelo en el chat.</p>
+
+  <div class="site">
+
+    <!-- NAV -->
+    <div class="nav">
+      <span class="nav-logo">Whoopstraps</span>
+      <div class="nav-links">
+        <span>Shop</span>
+        <span>About</span>
+      </div>
+      <div class="nav-cart">Cart (0)</div>
+    </div>
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-left">
+        <div>
+          <div class="season">SS26 — Edición limitada</div>
+          <div class="hero-h1">Wear<br>it<br><span class="muted">diff-<br>erent.</span></div>
+          <p class="hero-desc">Correas custom para WHOOP. Cada diseño es una declaración. Sin compromiso, sin ordinario.</p>
+        </div>
+        <div>
+          <div class="btn-w">Shop now →</div>
+          <div class="btn-ghost">Ver colección ↓</div>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-glow"></div>
+        <div class="strap-hero"></div>
+        <div class="strap-label">I'M NOT RICH.<br>BUT MY FLAVOR IS.<br>— 35 €</div>
+      </div>
+    </div>
+
+    <!-- TICKER -->
+    <div class="ticker">
+      <div class="ticker-inner">
+        <span class="tick-item">WHOOP 4.0</span><span class="tick-sep"> · </span>
+        <span class="tick-item">WHOOP 5.0</span><span class="tick-sep"> · </span>
+        <span class="tick-item">Premium Materials</span><span class="tick-sep"> · </span>
+        <span class="tick-item">Edición Limitada</span><span class="tick-sep"> · </span>
+        <span class="tick-item">Envío España & Europa</span><span class="tick-sep"> · </span>
+        <span class="tick-item">WHOOP 4.0</span><span class="tick-sep"> · </span>
+        <span class="tick-item">WHOOP 5.0</span><span class="tick-sep"> · </span>
+        <span class="tick-item">Premium Materials</span><span class="tick-sep"> · </span>
+        <span class="tick-item">Edición Limitada</span><span class="tick-sep"> · </span>
+        <span class="tick-item">Envío España & Europa</span><span class="tick-sep"> · </span>
+      </div>
+    </div>
+
+    <!-- PRODUCTS -->
+    <div class="products">
+      <div class="prod-header">
+        <div>
+          <div class="prod-eyebrow">Colección</div>
+          <div class="prod-title">Drop 01</div>
+        </div>
+        <div class="prod-see-all">Ver todo →</div>
+      </div>
+      <div class="prod-grid">
+        <div class="prod-card">
+          <div class="card-img" style="background:#0d0d0d;">
+            <div class="strap-w"></div>
+            <div class="hover-cta"><span>Ver producto</span></div>
+          </div>
+          <div class="card-meta">
+            <div class="card-name">I'M NOT RICH.<br>BUT MY FLAVOR IS.</div>
+            <div class="card-price">35 €</div>
+          </div>
+        </div>
+        <div class="prod-card">
+          <div class="card-img" style="background:#050505;">
+            <div class="strap-b"></div>
+            <div class="hover-cta"><span>Ver producto</span></div>
+          </div>
+          <div class="card-meta">
+            <div class="card-name">TAGGED.</div>
+            <div class="card-price">35 €</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STATEMENT -->
+    <div class="statement">
+      <div class="stmt-h">El equipo<br>que llevas<br><span class="fade">dice<br>quién<br>eres.</span></div>
+      <div>
+        <p class="stmt-body">WHOOP ya mide tu rendimiento. Nosotros nos encargamos del resto.<br><br>Materiales premium. Diseños exclusivos. Ediciones limitadas que no encontrarás en ningún otro sitio.</p>
+        <div class="stmt-rule"></div>
+        <div class="stmt-since">Whoopstraps — Since 2026</div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="mock-footer">
+      <span class="footer-logo">Whoopstraps</span>
+      <span class="footer-copy">© 2026 — Not affiliated with WHOOP, Inc.</span>
+    </div>
+
+  </div>
+
+  <!-- NOTES -->
+  <div class="notes">
+    <div class="note">
+      <div class="note-icon">⚡</div>
+      <div class="note-title">Ticker animado</div>
+      <div class="note-text">Scroll infinito con los features del producto entre secciones</div>
+    </div>
+    <div class="note">
+      <div class="note-icon">🖼️</div>
+      <div class="note-title">Hero 2 col</div>
+      <div class="note-text">Copy masivo a la izquierda, producto con glow a la derecha</div>
+    </div>
+    <div class="note">
+      <div class="note-icon">🖱️</div>
+      <div class="note-title">Hover overlay</div>
+      <div class="note-text">Fade-in de "Ver producto" al pasar el ratón</div>
+    </div>
+    <div class="note">
+      <div class="note-icon">📐</div>
+      <div class="note-title">Grid 2px gap</div>
+      <div class="note-text">Productos separados por líneas de 2px, sin bordes visibles</div>
+    </div>
+  </div>
+
+</body>
+</html>

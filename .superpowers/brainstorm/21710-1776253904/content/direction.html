@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Whoopstraps — Dirección visual</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, sans-serif; background: #0a0a0a; color: #fff; min-height: 100vh; padding: 40px 24px; }
+  h1 { font-size: 13px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #666; margin-bottom: 8px; }
+  .subtitle { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; color: #fff; margin-bottom: 40px; }
+
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 1100px; margin: 0 auto; }
+  @media (max-width: 768px) { .cards { grid-template-columns: 1fr; } }
+
+  .card {
+    border: 1px solid #222;
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative;
+  }
+  .card:hover { border-color: #444; transform: translateY(-2px); }
+  .card.selected { border-color: #fff; }
+  .card.selected::after {
+    content: '✓ SELECCIONADO';
+    position: absolute;
+    top: 12px; right: 12px;
+    background: #fff; color: #000;
+    font-size: 10px; font-weight: 800;
+    letter-spacing: 0.15em;
+    padding: 4px 8px;
+    border-radius: 2px;
+  }
+
+  .preview { height: 320px; position: relative; overflow: hidden; }
+  .card-body { padding: 20px; background: #111; }
+  .card-body h3 { font-size: 14px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; margin-bottom: 6px; }
+  .card-body p { font-size: 12px; color: #666; line-height: 1.5; }
+  .badge { display: inline-block; font-size: 9px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; padding: 3px 7px; border-radius: 2px; margin-bottom: 8px; }
+
+  /* ── OPCIÓN A: BRUTALIST DARK ── */
+  .preview-a {
+    background: #000;
+    display: flex; flex-direction: column; justify-content: flex-end; padding: 0;
+  }
+  .preview-a .hero-text {
+    padding: 24px;
+    position: relative; z-index: 2;
+  }
+  .preview-a .overline { font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase; color: #444; margin-bottom: 8px; }
+  .preview-a h2 { font-size: 52px; font-weight: 900; line-height: 0.9; letter-spacing: -0.04em; text-transform: uppercase; color: #fff; }
+  .preview-a h2 em { color: #333; font-style: normal; }
+  .preview-a .grid-lines {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .preview-a .tag { font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: #555; border: 1px solid #222; display: inline-block; padding: 4px 10px; margin-top: 16px; }
+  .preview-a .img-block {
+    position: absolute; top: 16px; right: 16px;
+    width: 90px; height: 160px;
+    background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+    border: 1px solid #333;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 8px; letter-spacing: 0.2em; color: #444; text-transform: uppercase;
+  }
+
+  /* ── OPCIÓN B: EDITORIAL NEGRO ── */
+  .preview-b {
+    background: #050505;
+    display: grid; grid-template-columns: 1fr 1fr; height: 100%;
+  }
+  .preview-b .left {
+    padding: 24px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    border-right: 1px solid #1a1a1a;
+  }
+  .preview-b .right {
+    background: #111;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .preview-b .strap-card {
+    width: 70px; height: 130px;
+    background: linear-gradient(180deg, #fff 0%, #e8e8e8 100%);
+    border-radius: 6px;
+    box-shadow: 0 0 40px rgba(255,255,255,0.08);
+    position: relative;
+  }
+  .preview-b .strap-card::after {
+    content: '';
+    position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
+    width: 40px; height: 2px; background: rgba(0,0,0,0.15);
+  }
+  .preview-b .brand { font-size: 9px; letter-spacing: 0.25em; color: #333; text-transform: uppercase; }
+  .preview-b .big-title { font-size: 32px; font-weight: 900; line-height: 1; letter-spacing: -0.03em; text-transform: uppercase; color: #fff; }
+  .preview-b .price-row { display: flex; align-items: center; gap: 12px; }
+  .preview-b .price { font-size: 18px; font-weight: 700; color: #fff; }
+  .preview-b .cta {
+    display: inline-block; background: #fff; color: #000;
+    font-size: 9px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase;
+    padding: 10px 20px;
+  }
+  .preview-b .badge-row { display: flex; gap: 6px; }
+  .preview-b .pill { font-size: 8px; letter-spacing: 0.1em; border: 1px solid #333; padding: 3px 8px; color: #555; }
+
+  /* ── OPCIÓN C: MINIMAL PREMIUM BLANCO ── */
+  .preview-c {
+    background: #f8f7f5;
+    display: flex; flex-direction: column;
+  }
+  .preview-c .top-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 20px; border-bottom: 1px solid #e8e8e8;
+    background: #fff;
+  }
+  .preview-c .logo { font-size: 11px; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase; color: #000; }
+  .preview-c .nav { display: flex; gap: 16px; }
+  .preview-c .nav span { font-size: 9px; letter-spacing: 0.15em; color: #999; }
+  .preview-c .hero {
+    flex: 1; display: grid; grid-template-columns: 1fr 1fr;
+    padding: 24px 20px; gap: 20px; align-items: center;
+  }
+  .preview-c .left-text {}
+  .preview-c .eyebrow { font-size: 8px; letter-spacing: 0.3em; text-transform: uppercase; color: #aaa; margin-bottom: 10px; }
+  .preview-c .main-title { font-size: 36px; font-weight: 900; line-height: 0.95; letter-spacing: -0.03em; text-transform: uppercase; color: #000; margin-bottom: 16px; }
+  .preview-c .main-title span { color: #ccc; }
+  .preview-c .cta-white { display: inline-block; background: #000; color: #fff; font-size: 8px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; padding: 10px 18px; }
+  .preview-c .img-area {
+    aspect-ratio: 1; background: #eee;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .preview-c .strap-mock {
+    width: 50px; height: 110px;
+    background: linear-gradient(180deg, #222 0%, #000 100%);
+    border-radius: 4px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+  }
+  .preview-c .product-label {
+    position: absolute; bottom: 12px; left: 12px;
+    font-size: 8px; letter-spacing: 0.15em; text-transform: uppercase; color: #999;
+  }
+
+  .confirm-bar {
+    max-width: 1100px; margin: 32px auto 0;
+    display: flex; justify-content: flex-end;
+  }
+  .confirm-btn {
+    background: #fff; color: #000;
+    font-size: 11px; font-weight: 800; letter-spacing: 0.15em; text-transform: uppercase;
+    border: none; padding: 14px 28px; cursor: pointer;
+    opacity: 0.4; transition: opacity 0.2s;
+  }
+  .confirm-btn.active { opacity: 1; }
+</style>
+</head>
+<body>
+  <p style="font-size:13px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#555;margin-bottom:8px;">Whoopstraps — Rediseño visual</p>
+  <p style="font-size:24px;font-weight:900;letter-spacing:-0.02em;margin-bottom:8px;">¿Qué dirección visual te gusta?</p>
+  <p style="font-size:13px;color:#555;margin-bottom:36px;">Haz clic en la que más te convenza. Puedes elegir una o mezclar elementos.</p>
+
+  <div class="cards">
+
+    <!-- OPCIÓN A -->
+    <div class="card" onclick="select(this,'a')">
+      <div class="preview preview-a">
+        <div class="grid-lines"></div>
+        <div class="img-block">STRAP<br>IMAGE</div>
+        <div class="hero-text">
+          <div class="overline">Whoopstraps / SS26</div>
+          <h2>Wear<br>it<br><em>raw.</em></h2>
+          <div class="tag">→ Shop collection</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <span class="badge" style="background:#fff;color:#000;">A</span>
+        <h3>Brutalist Dark</h3>
+        <p>Tipografía masiva, fondo negro total, grid lines, minimalismo crudo. Palace × Supreme vibes. Máximo impacto, cero decoración.</p>
+      </div>
+    </div>
+
+    <!-- OPCIÓN B -->
+    <div class="card" onclick="select(this,'b')">
+      <div class="preview preview-b">
+        <div class="left">
+          <div>
+            <div class="brand">Whoopstraps</div>
+            <div class="big-title" style="margin-top:10px;">I'M<br>NOT<br>RICH.</div>
+          </div>
+          <div>
+            <div class="badge-row" style="margin-bottom:12px;">
+              <div class="pill">WHOOP 4.0</div>
+              <div class="pill">WHOOP 5.0</div>
+            </div>
+            <div class="price-row" style="margin-bottom:12px;">
+              <span class="price">35 €</span>
+            </div>
+            <div class="cta">Add to cart →</div>
+          </div>
+        </div>
+        <div class="right">
+          <div class="strap-card"></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <span class="badge" style="background:#fff;color:#000;">B</span>
+        <h3>Editorial Negro</h3>
+        <p>Layout editorial de dos columnas, producto hero a la derecha, copy directo a la izquierda. Nike SNKRS × Dover Street Market.</p>
+      </div>
+    </div>
+
+    <!-- OPCIÓN C -->
+    <div class="card" onclick="select(this,'c')">
+      <div class="preview preview-c">
+        <div class="top-bar">
+          <span class="logo">Whoopstraps</span>
+          <div class="nav">
+            <span>Shop</span>
+            <span>About</span>
+            <span>🛒 0</span>
+          </div>
+        </div>
+        <div class="hero">
+          <div class="left-text">
+            <div class="eyebrow">Premium / SS26</div>
+            <div class="main-title">Wear<br>it <span>diff-<br>erent.</span></div>
+            <div class="cta-white">Shop now</div>
+          </div>
+          <div class="img-area">
+            <div class="strap-mock"></div>
+            <div class="product-label">TAGGED. — 35€</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <span class="badge" style="background:#000;color:#fff;">C</span>
+        <h3>Minimal Premium Blanco</h3>
+        <p>Fondo blanco roto, mucho aire, producto enorme, tipografía condensada. Arc'teryx × Celine. Sensación de lujo accesible.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="confirm-bar">
+    <button class="confirm-btn" id="confirm" onclick="confirm()">Confirmar elección →</button>
+  </div>
+
+<script>
+  let chosen = null;
+  function select(el, choice) {
+    document.querySelectorAll('.card').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    chosen = choice;
+    document.getElementById('confirm').classList.add('active');
+    // Log to parent if available
+    try { window.parent.postMessage({type:'choice',choice}, '*'); } catch(e){}
+  }
+  function confirm() {
+    if (!chosen) return;
+    try { window.parent.postMessage({type:'confirm',choice:chosen}, '*'); } catch(e){}
+    document.querySelector('.confirm-bar').innerHTML = '<p style="color:#666;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;">✓ Confirmado — cuéntame en el chat</p>';
+  }
+</script>
+</body>
+</html>

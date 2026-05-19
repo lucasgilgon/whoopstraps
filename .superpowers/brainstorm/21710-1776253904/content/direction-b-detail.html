@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Whoopstraps — B Detail</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, sans-serif; background: #0a0a0a; color: #fff; padding: 32px 24px; }
+
+  .header { margin-bottom: 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #555; }
+  .title { font-size: 22px; font-weight: 900; letter-spacing: -0.02em; margin-bottom: 6px; }
+  .sub { font-size: 13px; color: #555; margin-bottom: 32px; }
+
+  /* ── FULL SITE MOCKUP ── */
+  .site-mockup {
+    max-width: 900px; margin: 0 auto;
+    border: 1px solid #222; background: #000; border-radius: 6px; overflow: hidden;
+    font-family: 'Arial Black', 'Helvetica', sans-serif;
+  }
+
+  /* NAV */
+  .mock-nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 28px; height: 52px;
+    border-bottom: 1px solid #1a1a1a;
+    background: rgba(0,0,0,0.95); backdrop-filter: blur(10px);
+    position: sticky; top: 0; z-index: 10;
+  }
+  .mock-logo { font-size: 13px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: #fff; }
+  .mock-links { display: flex; gap: 24px; }
+  .mock-links span { font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #555; }
+  .mock-cart { font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: #fff; border: 1px solid #333; padding: 6px 14px; }
+
+  /* HERO */
+  .mock-hero {
+    display: grid; grid-template-columns: 1fr 1fr; min-height: 420px;
+  }
+  .hero-left {
+    padding: 48px 36px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    border-right: 1px solid #111;
+  }
+  .hero-right {
+    background: #080808;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .hero-right-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 60% 50%, #1a1a1a 0%, #000 70%);
+  }
+  .season-label { font-size: 9px; letter-spacing: 0.35em; text-transform: uppercase; color: #444; }
+  .hero-title { font-size: 68px; font-weight: 900; line-height: 0.88; letter-spacing: -0.04em; text-transform: uppercase; color: #fff; }
+  .hero-title .dim { color: #222; }
+  .hero-sub { font-size: 11px; color: #444; letter-spacing: 0.05em; line-height: 1.6; max-width: 220px; }
+  .hero-actions { display: flex; flex-direction: column; gap: 10px; }
+  .btn-primary { background: #fff; color: #000; font-size: 10px; font-weight: 900; letter-spacing: 0.2em; text-transform: uppercase; padding: 14px 24px; display: inline-block; text-align: center; }
+  .btn-secondary { color: #fff; font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; padding: 14px 0; border-bottom: 1px solid #333; display: inline-block; }
+  .strap-img {
+    width: 80px; height: 160px; z-index: 1;
+    background: linear-gradient(180deg, #f5f5f5 0%, #e0e0e0 100%);
+    border-radius: 8px;
+    box-shadow: 0 0 60px rgba(255,255,255,0.06), 0 20px 40px rgba(0,0,0,0.8);
+    position: relative;
+  }
+  .strap-img::before {
+    content: 'i\'m not rich.';
+    position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
+    font-size: 5px; color: #888; white-space: nowrap; letter-spacing: 0.05em;
+    font-family: Georgia, serif; font-style: italic;
+  }
+  .strap-tag {
+    position: absolute; bottom: 28px; right: 28px; z-index: 2;
+    font-size: 9px; letter-spacing: 0.15em; color: #333; text-transform: uppercase;
+  }
+
+  /* MARQUEE */
+  .mock-marquee {
+    border-top: 1px solid #111; border-bottom: 1px solid #111;
+    padding: 12px 0; overflow: hidden; white-space: nowrap;
+    background: #050505;
+  }
+  .marquee-inner { display: inline-flex; gap: 40px; animation: scroll 12s linear infinite; }
+  @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .marquee-item { font-size: 9px; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; color: #333; }
+  .marquee-dot { color: #444; }
+
+  /* PRODUCTS */
+  .mock-products { padding: 48px 28px; }
+  .section-header {
+    display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 28px;
+  }
+  .section-label { font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase; color: #444; margin-bottom: 6px; }
+  .section-title { font-size: 32px; font-weight: 900; letter-spacing: -0.03em; text-transform: uppercase; }
+  .see-all { font-size: 9px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #444; border-bottom: 1px solid #333; padding-bottom: 2px; }
+
+  .product-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; }
+  .product-card { background: #080808; position: relative; cursor: pointer; overflow: hidden; }
+  .product-card:hover .card-overlay { opacity: 1; }
+  .card-img {
+    aspect-ratio: 3/4; display: flex; align-items: center; justify-content: center;
+    background: #111; position: relative;
+  }
+  .card-strap-white {
+    width: 50px; height: 110px;
+    background: linear-gradient(180deg, #f0f0f0, #ddd);
+    border-radius: 5px; box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+  }
+  .card-strap-black {
+    width: 50px; height: 110px;
+    background: linear-gradient(180deg, #1a1a1a, #000);
+    border-radius: 5px; box-shadow: 0 8px 20px rgba(0,0,0,0.8), inset 0 0 0 1px #333;
+  }
+  .card-overlay {
+    position: absolute; inset: 0; background: rgba(0,0,0,0.6);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .card-overlay span { font-size: 9px; font-weight: 900; letter-spacing: 0.2em; text-transform: uppercase; color: #fff; border: 1px solid rgba(255,255,255,0.4); padding: 10px 20px; }
+  .card-info { padding: 16px; display: flex; justify-content: space-between; align-items: flex-start; }
+  .card-name { font-size: 10px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: #fff; line-height: 1.3; }
+  .card-price { font-size: 12px; font-weight: 700; color: #555; }
+
+  /* STATEMENT */
+  .mock-statement {
+    padding: 64px 28px; border-top: 1px solid #111;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;
+  }
+  .statement-text { font-size: 38px; font-weight: 900; line-height: 0.95; letter-spacing: -0.03em; text-transform: uppercase; }
+  .statement-sub { font-size: 11px; color: #444; line-height: 1.7; }
+  .statement-divider { width: 1px; height: 60px; background: #222; margin: 16px 0; }
+
+  /* ANNOTATIONS */
+  .annotations { max-width: 900px; margin: 28px auto 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .ann { background: #111; border: 1px solid #1e1e1e; border-radius: 4px; padding: 14px; }
+  .ann-icon { font-size: 16px; margin-bottom: 8px; }
+  .ann-title { font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; margin-bottom: 4px; }
+  .ann-desc { font-size: 10px; color: #555; line-height: 1.4; }
+</style>
+</head>
+<body>
+  <p class="header">Whoopstraps — Dirección B</p>
+  <p class="title">Editorial Negro — Mockup completo</p>
+  <p class="sub">Así se vería la tienda real. Scroll para ver todas las secciones.</p>
+
+  <div class="site-mockup">
+
+    <!-- NAV -->
+    <div class="mock-nav">
+      <span class="mock-logo">Whoopstraps</span>
+      <div class="mock-links">
+        <span>Shop</span>
+        <span>About</span>
+      </div>
+      <div class="mock-cart">Cart (0)</div>
+    </div>
+
+    <!-- HERO -->
+    <div class="mock-hero">
+      <div class="hero-left">
+        <div>
+          <div class="season-label" style="margin-bottom:16px;">SS26 — Edición limitada</div>
+          <div class="hero-title">Wear<br>it<br><span class="dim">diff-<br>erent.</span></div>
+        </div>
+        <div>
+          <p class="hero-sub" style="margin-bottom:24px;">Correas custom para WHOOP. Cada diseño es una declaración. Sin compromiso, sin ordinario.</p>
+          <div class="hero-actions">
+            <div class="btn-primary">Shop now →</div>
+            <div class="btn-secondary">Ver colección ↓</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-right-bg"></div>
+        <div class="strap-img"></div>
+        <div class="strap-tag">I'M NOT RICH.<br>BUT MY FLAVOR IS.</div>
+      </div>
+    </div>
+
+    <!-- MARQUEE -->
+    <div class="mock-marquee">
+      <div class="marquee-inner">
+        <span class="marquee-item">WHOOP 4.0</span><span class="marquee-dot">·</span>
+        <span class="marquee-item">WHOOP 5.0</span><span class="marquee-dot">·</span>
+        <span class="marquee-item">Premium Materials</span><span class="marquee-dot">·</span>
+        <span class="marquee-item">Edición limitada</span><span class="marquee-dot">·</span>
+        <span class="marquee-item">Envío España & Europa</span><span class="marquee-dot">·</span>
+        <span class="marquee-item">WHOOP 4.0</span><span class="marquee-dot">·</span>
+        <span class="marquee-item">WHOOP 5.0</span><span class="marquee-dot">·</span>
+        <span class="marquee-item">Premium Materials</span><span class="marquee-dot">·</span>
+        <span class="marquee-item">Edición limitada</span><span class="marquee-dot">·</span>
+        <span class="marquee-item">Envío España & Europa</span><span class="marquee-dot">·</span>
+      </div>
+    </div>
+
+    <!-- PRODUCTS -->
+    <div class="mock-products">
+      <div class="section-header">
+        <div>
+          <div class="section-label">Colección</div>
+          <div class="section-title">Drop 01</div>
+        </div>
+        <div class="see-all">Ver todo →</div>
+      </div>
+      <div class="product-grid">
+        <div class="product-card">
+          <div class="card-img">
+            <div class="card-strap-white"></div>
+            <div class="card-overlay"><span>Ver producto</span></div>
+          </div>
+          <div class="card-info">
+            <div class="card-name">I'M NOT RICH.<br>BUT MY FLAVOR IS.</div>
+            <div class="card-price">35 €</div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="card-img" style="background:#050505;">
+            <div class="card-strap-black"></div>
+            <div class="card-overlay"><span>Ver producto</span></div>
+          </div>
+          <div class="card-info">
+            <div class="card-name">TAGGED.</div>
+            <div class="card-price">35 €</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STATEMENT -->
+    <div class="mock-statement">
+      <div>
+        <div class="statement-text">El equipo<br>que llevas<br><span style="color:#333">dice<br>quién<br>eres.</span></div>
+      </div>
+      <div>
+        <div class="statement-sub">WHOOP ya mide tu rendimiento.<br>Nosotros nos encargamos del resto.<br><br>Materiales premium. Diseños exclusivos.<br>Ediciones limitadas.</div>
+        <div class="statement-divider"></div>
+        <div style="font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:#444;">Whoopstraps — Since 2026</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ANNOTATIONS -->
+  <div class="annotations">
+    <div class="ann">
+      <div class="ann-icon">⚡</div>
+      <div class="ann-title">Marquee animado</div>
+      <div class="ann-desc">Ticker horizontal infinito con features de producto</div>
+    </div>
+    <div class="ann">
+      <div class="ann-icon">🎯</div>
+      <div class="ann-title">Hero 2 columnas</div>
+      <div class="ann-desc">Copy a la izquierda, producto flotante a la derecha con glow</div>
+    </div>
+    <div class="ann">
+      <div class="ann-icon">✨</div>
+      <div class="ann-title">Hover overlay</div>
+      <div class="ann-desc">Al pasar el cursor, aparece "Ver producto" con fade</div>
+    </div>
+    <div class="ann">
+      <div class="ann-icon">📱</div>
+      <div class="ann-title">Mobile first</div>
+      <div class="ann-desc">Stack vertical en móvil, grid en desktop</div>
+    </div>
+  </div>
+
+  <div style="max-width:900px;margin:24px auto;padding:20px;background:#111;border:1px solid #1e1e1e;border-radius:4px;">
+    <p style="font-size:11px;color:#555;letter-spacing:0.05em;">¿Te convence este look? Dímelo en el chat y empezamos a construirlo. Si quieres ajustar algo (tipografía más grande, más espacio, otro acento de color...) también dímelo.</p>
+  </div>
+
+</body>
+</html>
